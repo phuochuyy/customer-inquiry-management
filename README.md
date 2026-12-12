@@ -7,6 +7,7 @@ The project follows the **Salesforce DX (source-driven)** model: all metadata li
 ## Contents
 
 - [Current Scope](#current-scope)
+- [Features](#features)
 - [Data Model](#data-model)
 - [Prerequisites](#prerequisites)
 - [Setup](#setup)
@@ -17,10 +18,25 @@ The project follows the **Salesforce DX (source-driven)** model: all metadata li
 
 ## Current Scope
 
-| Ticket  | Description                           | Status      |
-| ------- | ------------------------------------- | ----------- |
-| CIM-003 | `Inquiry__c` custom object and fields | Merged      |
-| CIM-004 | Validation rules and sample data      | In progress |
+| Ticket  | Description                                     | Status |
+| ------- | ----------------------------------------------- | ------ |
+| CIM-003 | `Inquiry__c` custom object and fields           | Merged |
+| CIM-004 | Validation rules and sample data                | Merged |
+| CIM-005 | Inquiry List on Account and Contact pages (LWC) | Merged |
+| CIM-006 | New Inquiry quick action on Account (LWC)       | Merged |
+| CIM-007 | Documentation wrap-up                           | Merged |
+
+For an overview of the design and the requirement-to-test traceability, see [docs/basic-design/overview.md](docs/basic-design/overview.md).
+
+## Features
+
+| Feature         | Where                                     | Implementation                                                                                               |
+| --------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Inquiry List    | Account and Contact record pages, sidebar | LWC `inquiryList`; shows the record's inquiries via the UI API, with a status filter                         |
+| New Inquiry     | Account record page, highlights panel     | Quick action `Account.New_Inquiry` → LWC `inquiryCreate`; Account pre-filled, Contact limited to the Account |
+| Data validation | Every save (UI, API, import)              | Validation rules `Description_Required`, `Contact_Account_Mismatch`                                          |
+
+The Account and Contact record pages (`Account_Record_Page_CIM`, `Contact_Record_Page_CIM`) are activated as the desktop org default by the deploy.
 
 ## Data Model
 
@@ -113,6 +129,16 @@ sf data import tree --plan data/sample/import-plan.json
 sf org open
 ```
 
+Open the Account **Osaka Trading**: the sidebar shows **Inquiries (4)**, and the **New Inquiry** button is in the highlights panel.
+
+### 7. Check the validation rules (optional)
+
+Runs the CIM-004 test cases against the org. Every insert is rolled back.
+
+```bash
+sf apex run --file scripts/apex/cim-004-validation-tests.apex
+```
+
 ## Project Structure
 
 ```
@@ -123,9 +149,20 @@ customer-inquiry-management/
 │   └── sample/                    # Sample data and import plan
 ├── docs/                          # Project documentation (see below)
 ├── force-app/main/default/
-│   ├── objects/Inquiry__c/        # Object, fields, validation rules
-│   └── permissionsets/            # Permission sets
-├── scripts/                       # Anonymous Apex / SOQL scripts
+│   ├── flexipages/                # Account and Contact record pages
+│   ├── layouts/                   # Account layout (New Inquiry action)
+│   ├── lwc/
+│   │   ├── inquiryList/           # Inquiry List component + Jest tests
+│   │   ├── inquiryCreate/         # New Inquiry form + Jest tests
+│   │   └── ldsUtils/              # Shared error helper
+│   ├── objects/
+│   │   ├── Inquiry__c/            # Object, fields, validation rules
+│   │   ├── Account/               # Record page activation (View override)
+│   │   └── Contact/               # Record page activation (View override)
+│   ├── permissionsets/            # Permission sets
+│   └── quickActions/              # Account.New_Inquiry
+├── jest-mocks/                    # Jest mocks for modules sfdx-lwc-jest does not stub
+├── scripts/apex/                  # Anonymous Apex scripts (validation test run)
 ├── .husky/                        # Git hooks
 ├── .forceignore                   # Files excluded from deploy/retrieve
 └── sfdx-project.json              # Project configuration (API version 68.0)
@@ -184,7 +221,7 @@ The **pre-commit hook** (Husky + lint-staged) runs automatically on staged files
 | Folder                                               | Contents                            |
 | ---------------------------------------------------- | ----------------------------------- |
 | [docs/requirements/](docs/requirements/)             | Business requirements               |
-| [docs/basic-design/](docs/basic-design/)             | Basic design                        |
+| [docs/basic-design/](docs/basic-design/)             | System overview and traceability    |
 | [docs/detail-design/](docs/detail-design/)           | Detailed design                     |
 | [docs/test-specification/](docs/test-specification/) | Test case specifications per ticket |
 | [docs/evidence/](docs/evidence/)                     | Test execution evidence per ticket  |
