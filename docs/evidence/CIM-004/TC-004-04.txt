@@ -1,0 +1,2 @@
+Creating record for Inquiry__c... done
+Successfully created record: a00gK00001bgtyLQAQ.

@@ -1,0 +1,64 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "ContactRef1"
+      },
+      "FirstName": "Taro",
+      "LastName": "Tanaka",
+      "Email": "tanaka@example.com",
+      "AccountId": "@AccountRef1"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "ContactRef2"
+      },
+      "FirstName": "Hanako",
+      "LastName": "Sato",
+      "Email": "sato@example.com",
+      "AccountId": "@AccountRef1"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "ContactRef3"
+      },
+      "FirstName": "Ken",
+      "LastName": "Suzuki",
+      "Email": "suzuki@example.com",
+      "AccountId": "@AccountRef2"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "ContactRef4"
+      },
+      "FirstName": "Yuki",
+      "LastName": "Yamada",
+      "Email": "yamada@example.com",
+      "AccountId": "@AccountRef2"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "ContactRef5"
+      },
+      "FirstName": "Hiroshi",
+      "LastName": "Takahashi",
+      "Email": "takahashi@example.com",
+      "AccountId": "@AccountRef3"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "ContactRef6"
+      },
+      "FirstName": "Akiko",
+      "LastName": "Ito",
+      "Email": "ito@example.com",
+      "AccountId": "@AccountRef3"
+    }
+  ]
+}

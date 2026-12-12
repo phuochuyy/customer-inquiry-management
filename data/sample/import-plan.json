@@ -1,0 +1,14 @@
+[
+  {
+    "sobject": "Account",
+    "files": ["Accounts.json"]
+  },
+  {
+    "sobject": "Contact",
+    "files": ["Contacts.json"]
+  },
+  {
+    "sobject": "Inquiry__c",
+    "files": ["Inquiries.json"]
+  }
+]

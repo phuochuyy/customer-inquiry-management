@@ -1,0 +1,5 @@
+Creating record for Inquiry__c... [1m[31mError[39m[22m
+[1m[31mError (1):[39m[22m Multiple errors returned.
+  Check `error.data` for the error details
+
+

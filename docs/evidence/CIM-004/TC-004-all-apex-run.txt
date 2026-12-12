@@ -1,0 +1,11 @@
+Command: sf apex run --file scripts/apex/cim-004-validation-tests.apex
+Org: cim-dev (Developer Edition)
+Date: 2026-12-12T10:44Z
+All inserts were rolled back; no records were kept.
+
+TC-004-01 valid inquiry with matching contact => CREATED
+TC-004-02 blank description => REJECTED (Description__c) Please enter the inquiry description.
+TC-004-03 contact from another account => REJECTED (Contact__c) The selected contact must belong to the selected account.
+TC-004-04 valid inquiry without contact => CREATED
+TC-004-05 whitespace-only description => REJECTED (Description__c) Please enter the inquiry description.
+TC-004-06 blank description and mismatched contact => REJECTED (Contact__c) The selected contact must belong to the selected account. | (Description__c) Please enter the inquiry description.
