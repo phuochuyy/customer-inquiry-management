@@ -1,0 +1,19 @@
+Command: npm run test:e2e   Org: cim-dev   Date: 2026-12-12T11:35Z
+
+
+Running 12 tests using 1 worker
+
+  ✓   1 [setup] › e2e/auth.setup.js:9:1 › log in to cim-dev (9.6s)
+  ✓   2 [ui] › e2e/cim-005-inquiry-list.spec.js:29:3 › CIM-005 Inquiry List › TC-005-12 Account page lists the account's inquiries (9.7s)
+  ✓   3 [ui] › e2e/cim-005-inquiry-list.spec.js:41:3 › CIM-005 Inquiry List › TC-005-13 Contact page lists the contact's inquiries (8.1s)
+  ✓   4 [ui] › e2e/cim-005-inquiry-list.spec.js:53:3 › CIM-005 Inquiry List › TC-005-14 Status filter shows only matching inquiries (8.6s)
+  ✓   5 [ui] › e2e/cim-005-inquiry-list.spec.js:71:3 › CIM-005 Inquiry List › TC-005-15 Inquiry Number opens the inquiry record (11.1s)
+  ✓   6 [ui] › e2e/cim-005-inquiry-list.spec.js:86:3 › CIM-005 Inquiry List › TC-005-16 Account without inquiries shows the empty message (10.2s)
+  ✓   7 [ui] › e2e/cim-006-inquiry-create.spec.js:41:3 › CIM-006 New Inquiry › TC-006-14 Account page has the New Inquiry action (7.4s)
+  ✓   8 [ui] › e2e/cim-006-inquiry-create.spec.js:53:3 › CIM-006 New Inquiry › TC-006-15 Dialog opens with the account and defaults filled in (11.0s)
+  ✓   9 [ui] › e2e/cim-006-inquiry-create.spec.js:65:3 › CIM-006 New Inquiry › TC-006-16 Contact search offers only the account's contacts (21.4s)
+  ✓  10 [ui] › e2e/cim-006-inquiry-create.spec.js:81:3 › CIM-006 New Inquiry › TC-006-17 Saving creates the inquiry and refreshes the list (18.3s)
+  ✓  11 [ui] › e2e/cim-006-inquiry-create.spec.js:108:3 › CIM-006 New Inquiry › TC-006-18 Whitespace-only description is blocked (14.5s)
+  ✓  12 [ui] › e2e/cim-006-inquiry-create.spec.js:125:3 › CIM-006 New Inquiry › TC-006-19 Cancel closes the dialog without saving (14.2s)
+
+  12 passed (2.6m)

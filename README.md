@@ -18,13 +18,14 @@ The project follows the **Salesforce DX (source-driven)** model: all metadata li
 
 ## Current Scope
 
-| Ticket  | Description                                     | Status |
-| ------- | ----------------------------------------------- | ------ |
-| CIM-003 | `Inquiry__c` custom object and fields           | Merged |
-| CIM-004 | Validation rules and sample data                | Merged |
-| CIM-005 | Inquiry List on Account and Contact pages (LWC) | Merged |
-| CIM-006 | New Inquiry quick action on Account (LWC)       | Merged |
-| CIM-007 | Documentation wrap-up                           | Merged |
+| Ticket  | Description                                       | Status |
+| ------- | ------------------------------------------------- | ------ |
+| CIM-003 | `Inquiry__c` custom object and fields             | Merged |
+| CIM-004 | Validation rules and sample data                  | Merged |
+| CIM-005 | Inquiry List on Account and Contact pages (LWC)   | Merged |
+| CIM-006 | New Inquiry quick action on Account (LWC)         | Merged |
+| CIM-007 | Documentation wrap-up                             | Merged |
+| CIM-008 | Automated UI tests (Playwright); list refresh fix | Merged |
 
 For an overview of the design and the requirement-to-test traceability, see [docs/basic-design/overview.md](docs/basic-design/overview.md).
 
@@ -139,6 +140,20 @@ Runs the CIM-004 test cases against the org. Every insert is rolled back.
 sf apex run --file scripts/apex/cim-004-validation-tests.apex
 ```
 
+### 8. Run the UI tests (optional)
+
+The UI tests open the CIM pages in a headless Chrome, click through every UI test case of CIM-005 and CIM-006, and save the screenshots to `docs/evidence/`. No manual clicking is needed.
+
+```bash
+npx playwright install chromium   # first time only
+npm run test:e2e                  # or: npm run test:e2e:headed to watch the browser
+```
+
+- The tests log in through the Salesforce CLI, using the org `cim-dev`. Set `SF_TARGET_ORG=<alias>` to use another org.
+- They need the metadata deployed and the sample data imported (steps 3–5).
+- Records created by the tests are deleted at the end.
+- On failure, `npx playwright show-report` shows a screenshot and a trace of each failed step.
+
 ## Project Structure
 
 ```
@@ -160,7 +175,9 @@ customer-inquiry-management/
 │   │   ├── Account/               # Record page activation (View override)
 │   │   └── Contact/               # Record page activation (View override)
 │   ├── permissionsets/            # Permission sets
+│   ├── messageChannels/           # InquiryCreated (quick action → list refresh)
 │   └── quickActions/              # Account.New_Inquiry
+├── e2e/                           # Playwright UI tests (TC-005-12.., TC-006-14..)
 ├── jest-mocks/                    # Jest mocks for modules sfdx-lwc-jest does not stub
 ├── scripts/apex/                  # Anonymous Apex scripts (validation test run)
 ├── .husky/                        # Git hooks
@@ -202,13 +219,15 @@ Common types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
 
 ## Code Quality
 
-| Command                      | Description                                  |
-| ---------------------------- | -------------------------------------------- |
-| `npm run lint`               | ESLint for LWC and Aura JavaScript           |
-| `npm run prettier`           | Format code (Apex, XML, JS, HTML, JSON, MD…) |
-| `npm run prettier:verify`    | Check formatting without changing files      |
-| `npm test`                   | Run Jest unit tests for LWC                  |
-| `npm run test:unit:coverage` | Run Jest with a coverage report              |
+| Command                      | Description                                   |
+| ---------------------------- | --------------------------------------------- |
+| `npm run lint`               | ESLint for LWC and Aura JavaScript            |
+| `npm run prettier`           | Format code (Apex, XML, JS, HTML, JSON, MD…)  |
+| `npm run prettier:verify`    | Check formatting without changing files       |
+| `npm test`                   | Run Jest unit tests for LWC                   |
+| `npm run test:unit:coverage` | Run Jest with a coverage report               |
+| `npm run test:e2e`           | Run the UI tests (Playwright) against the org |
+| `npm run test:e2e:headed`    | Same, with a visible browser window           |
 
 The **pre-commit hook** (Husky + lint-staged) runs automatically on staged files:
 
