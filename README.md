@@ -1,58 +1,192 @@
-# Salesforce DX Project
+# Customer Inquiry Management (CIM)
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A Salesforce application for managing customer inquiries: logging them, classifying them by priority, and tracking the status of each inquiry against its Account and Contact.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+The project follows the **Salesforce DX (source-driven)** model: all metadata lives in source, is managed with Git, and is deployed to orgs with the Salesforce CLI.
+
+## Contents
+
+- [Current Scope](#current-scope)
+- [Data Model](#data-model)
+- [Prerequisites](#prerequisites)
+- [Setup](#setup)
+- [Project Structure](#project-structure)
+- [Development Workflow](#development-workflow)
+- [Code Quality](#code-quality)
+- [Project Documentation](#project-documentation)
+
+## Current Scope
+
+| Ticket  | Description                           | Status      |
+| ------- | ------------------------------------- | ----------- |
+| CIM-003 | `Inquiry__c` custom object and fields | Merged      |
+| CIM-004 | Validation rules and sample data      | In progress |
+
+## Data Model
+
+### `Inquiry__c` Object
+
+- **Record name:** Auto Number, format `INQ-{00000}` (e.g. `INQ-00001`)
+- **Sharing model:** `Private`: users see only the inquiries they own
+- **Enabled:** Activities, Field History, Reports
+
+| API Name         | Label       | Type                  | Required | Notes                                                        |
+| ---------------- | ----------- | --------------------- | -------- | ------------------------------------------------------------ |
+| `Subject__c`     | Subject     | Text(255)             | Yes      |                                                              |
+| `Description__c` | Description | Long Text Area(32768) | Yes\*    | \*Enforced by the `Description_Required` validation rule     |
+| `Account__c`     | Account     | Lookup(Account)       | Yes      | An Account that has Inquiries cannot be deleted (`Restrict`) |
+| `Contact__c`     | Contact     | Lookup(Contact)       | No       | Cleared when the Contact is deleted (`SetNull`)              |
+| `Status__c`      | Status      | Picklist (restricted) | Yes      | `New` (default), `Processing`, `Closed`                      |
+| `Priority__c`    | Priority    | Picklist (restricted) | Yes      | `Low`, `Medium` (default), `High`                            |
+| `Closed_Date__c` | Closed Date | Date                  | No       |                                                              |
+
+### Validation Rules
+
+| Name                       | Error Condition                                                    | Error Message                                             |
+| -------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------- |
+| `Description_Required`     | `Description__c` is blank                                          | Please enter the inquiry description.                     |
+| `Contact_Account_Mismatch` | A Contact is selected that does not belong to the selected Account | The selected contact must belong to the selected account. |
+
+### Permissions
+
+| Permission Set  | Purpose                                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------------------------- |
+| `CIM_Developer` | For development: Read/Create/Edit on `Inquiry__c` (no Delete), and edit access to the non-required fields |
 
 ## Prerequisites
 
-Before you start, make sure you have:
+- [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) (`sf`) v2
+- Node.js (LTS) and npm
+- VS Code with the [Salesforce Extension Pack](https://marketplace.visualstudio.com/items?itemName=salesforce.salesforcedx-vscode); recommended extensions are listed in [.vscode/extensions.json](.vscode/extensions.json)
+- A development org: Developer Edition, sandbox, or a Dev Hub (for scratch orgs)
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+## Setup
+
+### 1. Clone and install dependencies
+
+```bash
+git clone <repository-url>
+cd customer-inquiry-management
+npm install
+```
+
+`npm install` also installs the Husky pre-commit hook (see [Code Quality](#code-quality)).
+
+### 2. Connect an org
+
+**Option A: Developer Edition or sandbox**
+
+```bash
+sf org login web --alias cim-dev --set-default
+```
+
+**Option B: scratch org** (requires a Dev Hub)
+
+```bash
+sf org login web --alias devhub --set-default-dev-hub
+sf org create scratch --definition-file config/project-scratch-def.json --alias cim-scratch --set-default --duration-days 7
+```
+
+### 3. Deploy metadata
+
+```bash
+sf project deploy start --source-dir force-app
+```
+
+### 4. Assign the permission set
+
+```bash
+sf org assign permset --name CIM_Developer
+```
+
+### 5. Import sample data
+
+The sample data set contains 3 Accounts, 6 Contacts and 10 Inquiries; relationships between records are linked through `referenceId`.
+
+```bash
+sf data import tree --plan data/sample/import-plan.json
+```
+
+### 6. Open the org
+
+```bash
+sf org open
+```
 
 ## Project Structure
 
-Your DX project follows this structure:
+```
+customer-inquiry-management/
+├── config/
+│   └── project-scratch-def.json   # Scratch org definition
+├── data/
+│   └── sample/                    # Sample data and import plan
+├── docs/                          # Project documentation (see below)
+├── force-app/main/default/
+│   ├── objects/Inquiry__c/        # Object, fields, validation rules
+│   └── permissionsets/            # Permission sets
+├── scripts/                       # Anonymous Apex / SOQL scripts
+├── .husky/                        # Git hooks
+├── .forceignore                   # Files excluded from deploy/retrieve
+└── sfdx-project.json              # Project configuration (API version 68.0)
+```
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Development Workflow
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+### Branches
 
-## Get Started
+- `main`: the stable branch; changes reach it only through merges.
+- One branch per ticket, named `feature/CIM-<number>-<short-description>`, e.g. `feature/CIM-004-validation-data`.
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+### Commit messages
 
-## Common Salesforce CLI Commands
+Follow [Conventional Commits](https://www.conventionalcommits.org/), with the ticket ID as the scope:
 
-Here are common CLI commands that you'll use the most:
+```
+feat(CIM-003): implement inquiry object and fields
+chore: configure VS Code XML validation
+```
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+Common types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
 
-## Use Agentforce Vibes to Build Lightning Apps
+### Working on a ticket
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+1. Create a branch from `main`.
+2. Write the requirements and design in `docs/` (if the ticket needs them).
+3. Develop and deploy to your own org to verify.
+4. Write the test specification, run the tests, and save the results in `docs/evidence/<ticket>/`.
+5. Commit and merge into `main`.
 
-## Additional Resources
+### Metadata naming conventions
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+- Permission sets, apps, classes, etc. use the `CIM_` prefix (e.g. `CIM_Developer`).
+- Fields and validation rules use English names with words joined by `_` (e.g. `Closed_Date__c`, `Contact_Account_Mismatch`).
+- Every object, field and validation rule must have a `description`.
 
+## Code Quality
+
+| Command                      | Description                                  |
+| ---------------------------- | -------------------------------------------- |
+| `npm run lint`               | ESLint for LWC and Aura JavaScript           |
+| `npm run prettier`           | Format code (Apex, XML, JS, HTML, JSON, MD…) |
+| `npm run prettier:verify`    | Check formatting without changing files      |
+| `npm test`                   | Run Jest unit tests for LWC                  |
+| `npm run test:unit:coverage` | Run Jest with a coverage report              |
+
+The **pre-commit hook** (Husky + lint-staged) runs automatically on staged files:
+
+- Prettier on all supported files
+- ESLint on LWC/Aura JavaScript
+- Jest on tests related to changed LWC components
+
+## Project Documentation
+
+| Folder                                               | Contents                            |
+| ---------------------------------------------------- | ----------------------------------- |
+| [docs/requirements/](docs/requirements/)             | Business requirements               |
+| [docs/basic-design/](docs/basic-design/)             | Basic design                        |
+| [docs/detail-design/](docs/detail-design/)           | Detailed design                     |
+| [docs/test-specification/](docs/test-specification/) | Test case specifications per ticket |
+| [docs/evidence/](docs/evidence/)                     | Test execution evidence per ticket  |
+
+Test cases are numbered `TC-<ticket>-<sequence>`, e.g. `TC-004-01`.
