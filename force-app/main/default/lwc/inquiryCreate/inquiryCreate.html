@@ -1,0 +1,61 @@
+<template>
+  <lightning-quick-action-panel header="New Inquiry">
+    <lightning-record-edit-form
+      lwc:ref="form"
+      object-api-name={objectApiName}
+      onsubmit={handleSubmit}
+      onsuccess={handleSuccess}
+      onerror={handleError}
+    >
+      <template lwc:if={isSaving}>
+        <lightning-spinner
+          alternative-text="Saving"
+          size="small"
+        ></lightning-spinner>
+      </template>
+
+      <lightning-messages></lightning-messages>
+
+      <lightning-input-field
+        field-name={fields.account}
+        value={recordId}
+        disabled
+      ></lightning-input-field>
+      <lightning-input-field
+        field-name={fields.subject}
+        required
+      ></lightning-input-field>
+      <lightning-input-field
+        field-name={fields.description}
+        required
+      ></lightning-input-field>
+      <lightning-record-picker
+        class="slds-form-element_stacked contact-picker"
+        label="Contact"
+        placeholder="Search contacts of this account..."
+        object-api-name="Contact"
+        filter={contactFilter}
+        onchange={handleContactChange}
+      ></lightning-record-picker>
+      <lightning-input-field
+        field-name={fields.priority}
+      ></lightning-input-field>
+      <lightning-input-field field-name={fields.status}></lightning-input-field>
+
+      <div class="slds-var-m-top_medium slds-text-align_right">
+        <lightning-button
+          class="cancel"
+          label="Cancel"
+          onclick={handleCancel}
+        ></lightning-button>
+        <lightning-button
+          class="slds-var-m-left_x-small save"
+          variant="brand"
+          type="submit"
+          label="Save"
+          disabled={isSaving}
+        ></lightning-button>
+      </div>
+    </lightning-record-edit-form>
+  </lightning-quick-action-panel>
+</template>
