@@ -1,0 +1,49 @@
+PASS force-app/main/default/lwc/inquiryCreate/__tests__/inquiryCreate.test.js
+  c-inquiry-create
+    ✓ pre-fills the Account with the current record and disables it (36 ms)
+    ✓ limits the Contact picker to contacts of the current Account (5 ms)
+    ✓ submits the Account and the selected Contact with the form fields (6 ms)
+    ✓ submits no Contact when the picker is cleared (3 ms)
+    ✓ shows a toast, refreshes the page and closes on success (4 ms)
+    ✓ uses a generic message when the new record has no Name (2 ms)
+    ✓ stays open and re-enables Save when the server rejects the record (4 ms)
+    ✓ closes without saving on Cancel (2 ms)
+
+PASS force-app/main/default/lwc/inquiryList/__tests__/inquiryList.test.js
+  c-inquiry-list
+    ✓ shows a spinner until data arrives (8 ms)
+    ✓ requests the Inquiries__r related list of the current record (2 ms)
+    ✓ renders one row per inquiry with a link to the record (3 ms)
+    ✓ builds the status filter from the picklist values (1 ms)
+    ✓ filters rows by the selected status (2 ms)
+    ✓ shows an empty state when the filter matches nothing (5 ms)
+    ✓ shows an empty state when the record has no inquiries (2 ms)
+    ✓ shows the error message when loading fails (3 ms)
+    ✓ reloads the data through refresh() (1 ms)
+    ✓ registers for page refresh events (1 ms)
+
+PASS force-app/main/default/lwc/ldsUtils/__tests__/ldsUtils.test.js
+  c-lds-utils reduceErrors
+    ✓ returns an empty array for no error
+    ✓ reads UI API read errors with an array body
+    ✓ reads UI API DML errors with a message body
+    ✓ reads JavaScript errors
+    ✓ falls back to the HTTP status text
+    ✓ flattens a list of errors and drops empty messages (1 ms)
+
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   98.97 |    96.29 |     100 |   98.85 |                   
+ inquiryCreate     |     100 |      100 |     100 |     100 |                   
+  inquiryCreate.js |     100 |      100 |     100 |     100 |                   
+ inquiryList       |   98.27 |     92.3 |     100 |   98.03 |                   
+  inquiryList.js   |   98.27 |     92.3 |     100 |   98.03 | 113               
+ ldsUtils          |     100 |      100 |     100 |     100 |                   
+  ldsUtils.js      |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
+Test Suites: 3 passed, 3 total
+Tests:       24 passed, 24 total
+Snapshots:   0 total
+Time:        0.964 s, estimated 1 s
+Ran all test suites.

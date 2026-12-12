@@ -1,0 +1,13 @@
+UI API record create: the endpoint lightning-record-edit-form uses.
+Account: Osaka Trading. Org: cim-dev. Date: 2026-12-12T10:52Z
+
+== TC-006-11 valid inquiry, contact Suzuki (Osaka Trading)
+CREATED INQ-00021 | Name returned in response: True
+Saved: INQ-00021 | Account: Osaka Trading | Contact: Ken Suzuki
+Cleanup: record deleted
+
+== TC-006-12 blank description
+REJECTED Description__c - Please enter the inquiry description.
+
+== TC-006-13 contact Tanaka (Tokyo IT Solutions, another account)
+REJECTED Contact__c - The selected contact must belong to the selected account.
