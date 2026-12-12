@@ -1,0 +1,19 @@
+{
+  "controllerValues": {},
+  "defaultValue": { "label": "New", "value": "New" },
+  "values": [
+    { "attributes": null, "label": "New", "validFor": [], "value": "New" },
+    {
+      "attributes": null,
+      "label": "Processing",
+      "validFor": [],
+      "value": "Processing"
+    },
+    {
+      "attributes": null,
+      "label": "Closed",
+      "validFor": [],
+      "value": "Closed"
+    }
+  ]
+}

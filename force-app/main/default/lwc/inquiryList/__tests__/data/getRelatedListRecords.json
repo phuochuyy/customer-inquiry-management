@@ -1,0 +1,58 @@
+{
+  "count": 3,
+  "listReference": {
+    "inlineEditAttributes": {},
+    "parentObjectApiName": "Account",
+    "relatedListId": "Inquiries__r"
+  },
+  "records": [
+    {
+      "apiName": "Inquiry__c",
+      "id": "a00000000000001AAA",
+      "fields": {
+        "Name": { "displayValue": null, "value": "INQ-00004" },
+        "Subject__c": {
+          "displayValue": null,
+          "value": "Cannot access customer portal"
+        },
+        "Status__c": { "displayValue": "New", "value": "New" },
+        "Priority__c": { "displayValue": "High", "value": "High" },
+        "Closed_Date__c": { "displayValue": null, "value": null }
+      }
+    },
+    {
+      "apiName": "Inquiry__c",
+      "id": "a00000000000002AAA",
+      "fields": {
+        "Name": { "displayValue": null, "value": "INQ-00005" },
+        "Subject__c": {
+          "displayValue": null,
+          "value": "Password reset request"
+        },
+        "Status__c": {
+          "displayValue": "Processing",
+          "value": "Processing"
+        },
+        "Priority__c": { "displayValue": "Medium", "value": "Medium" },
+        "Closed_Date__c": { "displayValue": null, "value": null }
+      }
+    },
+    {
+      "apiName": "Inquiry__c",
+      "id": "a00000000000003AAA",
+      "fields": {
+        "Name": { "displayValue": null, "value": "INQ-00006" },
+        "Subject__c": {
+          "displayValue": null,
+          "value": "Invoice download issue"
+        },
+        "Status__c": { "displayValue": "Closed", "value": "Closed" },
+        "Priority__c": { "displayValue": "Low", "value": "Low" },
+        "Closed_Date__c": {
+          "displayValue": "12/1/2026",
+          "value": "2026-12-01"
+        }
+      }
+    }
+  ]
+}

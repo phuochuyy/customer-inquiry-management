@@ -1,0 +1,13 @@
+UI API check: same request as the inquiryList wire (getRelatedListRecords, relatedListId Inquiries__r)
+Org: cim-dev  Date: 2026-12-12T10:48Z
+
+== Account Osaka Trading (001gK00001xo4xEQAQ)
+count 4
+  INQ-00007 New
+  INQ-00008 New
+  INQ-00009 Processing
+  INQ-00010 Closed
+== Contact Suzuki (003gK00001HyxbSQAR)
+count 2
+  INQ-00007 New
+  INQ-00009 Processing
