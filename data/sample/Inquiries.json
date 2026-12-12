@@ -1,0 +1,126 @@
+{
+	"records": [
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef1"
+			},
+			"Account__c": "@AccountRef1",
+			"Contact__c": "@ContactRef1",
+			"Subject__c": "Cannot access customer portal",
+			"Description__c": "The customer cannot log in to the portal.",
+			"Priority__c": "High",
+			"Status__c": "New"
+		},
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef2"
+			},
+			"Account__c": "@AccountRef1",
+			"Contact__c": "@ContactRef2",
+			"Subject__c": "Password reset request",
+			"Description__c": "The customer requested a password reset.",
+			"Priority__c": "Medium",
+			"Status__c": "Processing"
+		},
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef3"
+			},
+			"Account__c": "@AccountRef1",
+			"Contact__c": "@ContactRef1",
+			"Subject__c": "Invoice download issue",
+			"Description__c": "The invoice download issue has been resolved.",
+			"Priority__c": "Low",
+			"Status__c": "Closed",
+			"Closed_Date__c": "2026-12-08"
+		},
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef4"
+			},
+			"Account__c": "@AccountRef2",
+			"Contact__c": "@ContactRef3",
+			"Subject__c": "Order confirmation missing",
+			"Description__c": "The customer has not received an order confirmation email.",
+			"Priority__c": "High",
+			"Status__c": "New"
+		},
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef5"
+			},
+			"Account__c": "@AccountRef2",
+			"Contact__c": "@ContactRef4",
+			"Subject__c": "Product information request",
+			"Description__c": "The customer requested additional product specifications and pricing information.",
+			"Priority__c": "Low",
+			"Status__c": "New"
+		},
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef6"
+			},
+			"Account__c": "@AccountRef2",
+			"Contact__c": "@ContactRef3",
+			"Subject__c": "Delivery schedule inquiry",
+			"Description__c": "The customer requested an update on the expected delivery date. The logistics team is investigating.",
+			"Priority__c": "Medium",
+			"Status__c": "Processing"
+		},
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef7"
+			},
+			"Account__c": "@AccountRef2",
+			"Contact__c": "@ContactRef4",
+			"Subject__c": "Incorrect billing address",
+			"Description__c": "The incorrect billing address has been updated and confirmed with the customer.",
+			"Priority__c": "Medium",
+			"Status__c": "Closed",
+			"Closed_Date__c": "2026-12-09"
+		},
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef8"
+			},
+			"Account__c": "@AccountRef3",
+			"Contact__c": "@ContactRef5",
+			"Subject__c": "System performance issue",
+			"Description__c": "The customer reported slow system response times. The technical support team is investigating the issue.",
+			"Priority__c": "High",
+			"Status__c": "Processing"
+		},
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef9"
+			},
+			"Account__c": "@AccountRef3",
+			"Contact__c": "@ContactRef6",
+			"Subject__c": "Software license renewal",
+			"Description__c": "The customer requested information about renewing their software licenses.",
+			"Priority__c": "Medium",
+			"Status__c": "New"
+		},
+		{
+			"attributes": {
+				"type": "Inquiry__c",
+				"referenceId": "InquiryRef10"
+			},
+			"Account__c": "@AccountRef3",
+			"Subject__c": "User account activation",
+			"Description__c": "The requested user account has been activated successfully.",
+			"Priority__c": "Low",
+			"Status__c": "Closed",
+			"Closed_Date__c": "2026-12-10"
+		}
+	]
+}

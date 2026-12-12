@@ -8,13 +8,7 @@
   "xml.preferences.showSchemaDocumentationType": "none",
   "xml.validation.filters": [
     {
-      "pattern": "**/objects/**/*.{object,field}-meta.xml",
-      "schema": {
-        "enabled": "onValidSchema"
-      }
-    },
-    {
-      "pattern": "**/permissionsets/*.permissionset-meta.xml",
+      "pattern": "**/force-app/**/*-meta.xml",
       "schema": {
         "enabled": "onValidSchema"
       }
