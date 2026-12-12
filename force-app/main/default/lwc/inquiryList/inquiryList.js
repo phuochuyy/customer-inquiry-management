@@ -6,7 +6,14 @@ import {
   registerRefreshHandler,
   unregisterRefreshHandler
 } from "lightning/refresh";
+import {
+  APPLICATION_SCOPE,
+  MessageContext,
+  subscribe,
+  unsubscribe
+} from "lightning/messageService";
 import { reduceErrors } from "c/ldsUtils";
+import INQUIRY_CREATED from "@salesforce/messageChannel/InquiryCreated__c";
 
 import INQUIRY_OBJECT from "@salesforce/schema/Inquiry__c";
 import STATUS_FIELD from "@salesforce/schema/Inquiry__c.Status__c";
@@ -58,6 +65,10 @@ export default class InquiryList extends LightningElement {
 
   wiredInquiries;
   refreshHandlerId;
+  subscription;
+
+  @wire(MessageContext)
+  messageContext;
 
   @wire(getRelatedListRecords, {
     parentRecordId: "$recordId",
@@ -97,13 +108,32 @@ export default class InquiryList extends LightningElement {
   }
 
   connectedCallback() {
-    // Reload the list when a RefreshEvent is fired on the page,
-    // for example after the New Inquiry quick action saves a record.
+    // Reload when the New Inquiry quick action saves an inquiry for
+    // this record. The action runs in a dialog outside this page's DOM,
+    // so it notifies through Lightning Message Service.
+    this.subscription = subscribe(
+      this.messageContext,
+      INQUIRY_CREATED,
+      (message) => this.handleInquiryCreated(message),
+      { scope: APPLICATION_SCOPE }
+    );
+    // Also reload on a RefreshEvent from components inside the page.
     this.refreshHandlerId = registerRefreshHandler(this, this.refresh);
   }
 
   disconnectedCallback() {
+    unsubscribe(this.subscription);
+    this.subscription = null;
     unregisterRefreshHandler(this.refreshHandlerId);
+  }
+
+  handleInquiryCreated(message) {
+    if (
+      this.recordId &&
+      [message?.accountId, message?.contactId].includes(this.recordId)
+    ) {
+      this.refresh();
+    }
   }
 
   /** Reloads the inquiries from the server. */

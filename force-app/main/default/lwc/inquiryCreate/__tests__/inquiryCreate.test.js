@@ -1,5 +1,7 @@
 import { createElement } from "@lwc/engine-dom";
 import InquiryCreate from "c/inquiryCreate";
+import { publish } from "lightning/messageService";
+import INQUIRY_CREATED from "@salesforce/messageChannel/InquiryCreated__c";
 
 const ACCOUNT_ID = "001000000000001AAA";
 const CONTACT_ID = "003000000000001AAA";
@@ -116,6 +118,27 @@ describe("c-inquiry-create", () => {
     expect(handlers.refresh).toHaveBeenCalledTimes(1);
     expect(handlers.close).toHaveBeenCalledTimes(1);
     expect(element.shadowRoot.querySelector("lightning-spinner")).toBeNull();
+  });
+
+  it("publishes InquiryCreated with the account and contact on success", async () => {
+    const element = createComponent();
+    const picker = element.shadowRoot.querySelector("lightning-record-picker");
+    picker.dispatchEvent(
+      new CustomEvent("change", { detail: { recordId: CONTACT_ID } })
+    );
+
+    getForm(element).dispatchEvent(
+      new CustomEvent("success", { detail: { id: "a00000000000009AAA" } })
+    );
+    await flushPromises();
+
+    expect(publish).toHaveBeenCalledTimes(1);
+    expect(publish.mock.calls[0][1]).toBe(INQUIRY_CREATED);
+    expect(publish.mock.calls[0][2]).toEqual({
+      inquiryId: "a00000000000009AAA",
+      accountId: ACCOUNT_ID,
+      contactId: CONTACT_ID
+    });
   });
 
   it("uses a generic message when the new record has no Name", async () => {

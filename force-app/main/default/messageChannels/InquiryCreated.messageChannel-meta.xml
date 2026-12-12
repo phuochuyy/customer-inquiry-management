@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Inquiry Created</masterLabel>
+    <isExposed>true</isExposed>
+    <description
+  >Published by the New Inquiry quick action after an inquiry is saved, so Inquiry List components can reload.</description>
+    <lightningMessageFields>
+        <fieldName>inquiryId</fieldName>
+        <description>Id of the new inquiry.</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>accountId</fieldName>
+        <description>Account of the new inquiry.</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>contactId</fieldName>
+        <description>Contact of the new inquiry, or null.</description>
+    </lightningMessageFields>
+</LightningMessageChannel>
