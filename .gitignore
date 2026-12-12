@@ -41,3 +41,8 @@ $RECYCLE.BIN/
 
 # Local environment variables
 .env
+
+# Playwright UI tests
+test-results/
+playwright-report/
+e2e/.auth/

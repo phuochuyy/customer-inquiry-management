@@ -1,7 +1,9 @@
-import { LightningElement, api } from "lwc";
+import { LightningElement, api, wire } from "lwc";
 import { CloseActionScreenEvent } from "lightning/actions";
 import { ShowToastEvent } from "lightning/platformShowToastEvent";
 import { RefreshEvent } from "lightning/refresh";
+import { MessageContext, publish } from "lightning/messageService";
+import INQUIRY_CREATED from "@salesforce/messageChannel/InquiryCreated__c";
 
 import INQUIRY_OBJECT from "@salesforce/schema/Inquiry__c";
 import ACCOUNT_FIELD from "@salesforce/schema/Inquiry__c.Account__c";
@@ -32,6 +34,9 @@ export default class InquiryCreate extends LightningElement {
 
   contactId = null;
   isSaving = false;
+
+  @wire(MessageContext)
+  messageContext;
 
   /** Limits the Contact picker to contacts of the current Account. */
   get contactFilter() {
@@ -70,7 +75,15 @@ export default class InquiryCreate extends LightningElement {
         variant: "success"
       })
     );
-    // Tells components on the page (such as inquiryList) to reload.
+    // The quick action dialog is outside the record page's DOM, so a
+    // RefreshEvent does not reach inquiryList. Tell it through Lightning
+    // Message Service instead; the RefreshEvent still refreshes the
+    // standard components of the page.
+    publish(this.messageContext, INQUIRY_CREATED, {
+      inquiryId: event.detail.id,
+      accountId: this.recordId,
+      contactId: this.contactId
+    });
     this.dispatchEvent(new RefreshEvent());
     this.dispatchEvent(new CloseActionScreenEvent());
   }

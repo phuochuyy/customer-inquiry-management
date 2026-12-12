@@ -4,6 +4,8 @@ import { getRelatedListRecords } from "lightning/uiRelatedListApi";
 import { getObjectInfo, getPicklistValues } from "lightning/uiObjectInfoApi";
 import { registerRefreshHandler } from "lightning/refresh";
 import { refreshApex } from "@salesforce/apex";
+import { subscribe, unsubscribe } from "lightning/messageService";
+import INQUIRY_CREATED from "@salesforce/messageChannel/InquiryCreated__c";
 
 const mockRecords = require("./data/getRelatedListRecords.json");
 const mockPicklistValues = require("./data/getPicklistValues.json");
@@ -161,6 +163,41 @@ describe("c-inquiry-list", () => {
 
     expect(result).toBe(true);
     expect(refreshApex).toHaveBeenCalledTimes(1);
+  });
+
+  it("subscribes to InquiryCreated and unsubscribes when removed", () => {
+    subscribe.mockReturnValue({ id: "sub-1" });
+    const element = createComponent();
+
+    expect(subscribe).toHaveBeenCalledTimes(1);
+    expect(subscribe.mock.calls[0][1]).toBe(INQUIRY_CREATED);
+
+    document.body.removeChild(element);
+    expect(unsubscribe).toHaveBeenCalledWith({ id: "sub-1" });
+  });
+
+  it("reloads when an inquiry is created for this record", async () => {
+    createComponent();
+    getRelatedListRecords.emit(mockRecords);
+    await flushPromises();
+    const onMessage = subscribe.mock.calls[0][2];
+
+    onMessage({ accountId: ACCOUNT_ID, contactId: null });
+    onMessage({ accountId: "001000000000009AAA", contactId: ACCOUNT_ID });
+
+    expect(refreshApex).toHaveBeenCalledTimes(2);
+  });
+
+  it("ignores inquiries created for other records", async () => {
+    createComponent();
+    getRelatedListRecords.emit(mockRecords);
+    await flushPromises();
+    const onMessage = subscribe.mock.calls[0][2];
+
+    onMessage({ accountId: "001000000000009AAA", contactId: null });
+    onMessage(undefined);
+
+    expect(refreshApex).not.toHaveBeenCalled();
   });
 
   it("registers for page refresh events", () => {
